@@ -1,0 +1,33 @@
+//api calling logic using async await
+const getdetails = async () => {
+//request data gethering logic
+    let userid = document.getElementById("userid").value;
+    let para = document.getElementById("simple");
+    let result = document.getElementById("sample");
+    //validation logic
+    if (userid == ""){
+        alert("enter your userid");
+        return;
+    }
+    para.style.display = "block";
+    //business logic
+    try{
+        const [userres,postres] = await Promise.all([
+            fetch(`https://jsonplaceholder.typicode.com/users/${userid}`),
+            fetch(`https://jsonplaceholder.typicode.com/posts?userId=${userid}`)
+        ]);
+        const userdata = await userres.json();
+        const postdata = await postres.json();
+        result.innerHTML = `
+        <h3>${userdata.name}</h3>
+        <p>${userdata.email}</p>
+        <h3>posts</h3>
+        <ul>
+        ${postdata.map((item) = () => `
+            <li>${item.title}</li>`)}
+        </ul>`;
+    }
+    catch(error){
+        result.innerHTML = "<h3>something went wrong</h3>";
+    }
+}
